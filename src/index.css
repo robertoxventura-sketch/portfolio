@@ -1501,10 +1501,17 @@ body {
   font-weight: 600;
 }
 
+.ix:has(.is-ia) .ix-frame,
+.ix:has(.is-ia) .ix-canvas {
+  border-color: #e4e4e4;
+  background: #f5f5f5;
+  background-image: none;
+}
+
 .ix-world.is-ia {
   display: block;
-  width: 860px;
-  padding: 36px 28px 48px;
+  width: 1184px;
+  padding: 48px 40px 56px;
 }
 
 .ia {
@@ -1515,35 +1522,36 @@ body {
 
 .ia-fork {
   position: relative;
-  margin-top: 28px;
+  margin-top: 36px;
 }
 
 .ia-fork::before {
   content: "";
   position: absolute;
-  top: -28px;
+  top: -36px;
   left: 50%;
+  z-index: 2;
   width: 2px;
-  height: 28px;
-  background: #6babce;
+  height: 36px;
+  background: #414141;
   transform: translateX(-50%);
 }
 
 .ia-cols {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 176px);
-  gap: 22px;
+  grid-template-columns: repeat(5, 168px);
+  gap: 64px;
 }
 
 .ia-cols::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 88px;
-  right: 88px;
+  left: 84px;
+  right: 84px;
   height: 2px;
-  background: #6babce;
+  background: #414141;
 }
 
 .ia-col {
@@ -1554,7 +1562,7 @@ body {
 }
 
 .ia-col > .ia-node:first-child {
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .ia-col::before {
@@ -1562,21 +1570,23 @@ body {
   position: absolute;
   top: 0;
   left: 50%;
+  z-index: 2;
   width: 2px;
   height: 22px;
-  background: #6babce;
+  background: #414141;
   transform: translateX(-50%);
 }
 
 .ia-col::after {
   content: "";
   position: absolute;
-  top: 20px;
+  top: 22px;
   left: 50%;
+  z-index: 3;
   transform: translateX(-50%);
   border-right: 5px solid transparent;
   border-left: 5px solid transparent;
-  border-top: 6px solid #6babce;
+  border-top: 6px solid #414141;
 }
 
 .ia-step {
@@ -1592,29 +1602,38 @@ body {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 176px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 2px solid #6babce;
-  border-radius: 8px;
+  width: 168px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 2px solid #68a1cc;
+  border-radius: 4px;
   background: #fff;
-  color: #1e1a15;
+  color: #1a1a1a;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   text-align: center;
 }
 
-.ia-node.is-filled {
-  background: #6babce;
+.ia-node.is-root {
+  border-color: #3dadff;
+  background: #3dadff;
   color: #fff;
+}
+
+.ia-node.is-branch {
+  border-color: #68a1cc;
+  background: #c1e5ff;
+  color: #1a1a1a;
 }
 
 .ia-link {
   position: relative;
+  z-index: 2;
   width: 2px;
-  height: 22px;
-  background: #6babce;
+  height: 20px;
+  margin-bottom: 8px;
+  background: #414141;
 }
 
 .ia-link::after {
@@ -1622,10 +1641,11 @@ body {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translate(-50%, -1px);
+  z-index: 3;
+  transform: translateX(-50%);
   border-right: 5px solid transparent;
   border-left: 5px solid transparent;
-  border-top: 6px solid #6babce;
+  border-top: 6px solid #414141;
 }
 
 @media (prefers-reduced-motion: reduce) {

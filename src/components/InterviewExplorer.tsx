@@ -371,24 +371,23 @@ export function InterviewExplorer() {
 }
 
 const ARCHITECTURE = [
-  { title: "Onboarding", items: ["Survey", "Profile Setup", "Account Verification", "Identity Verification"] },
-  { title: "Feed", items: ["Candidate Profiles", "Manage Users"] },
-  { title: "Messaging", items: ["Chat Boxes", "Message Users"] },
-  { title: "Account", items: ["Edit Profile", "Security", "Settings"] },
+  { title: "Authentication", items: ["Sign Up", "Log In", "Account Recovery"] },
+  { title: "Onboarding", items: ["Preference Survey", "Profile Setup", "Identity Verification", "Feed Navigation Tutorial"] },
+  { title: "Social Feed", items: ["Candidate Profiles", "User Matches"] },
+  { title: "Messages", items: ["User Messages", "AI Chatbot"] },
+  { title: "User Profile", items: ["User Biography", "Edit User Media", "Edit Preference Survey Answers"] },
 ] as const;
 
 export function InformationArchitecture() {
   return (
     <FindingsBoard label="PadPal information architecture" worldClassName="is-ia">
       <div className="ia">
-        <div className="ia-node is-filled">Sign In / Sign Up</div>
-        <span className="ia-link" />
-        <div className="ia-node is-filled">Home</div>
+        <div className="ia-node is-root">PadPal</div>
         <div className="ia-fork">
           <div className="ia-cols">
             {ARCHITECTURE.map((branch) => (
               <div key={branch.title} className="ia-col">
-                <div className="ia-node is-filled">{branch.title}</div>
+                <div className="ia-node is-branch">{branch.title}</div>
                 {branch.items.map((item) => (
                   <div key={item} className="ia-step">
                     <span className="ia-link" />

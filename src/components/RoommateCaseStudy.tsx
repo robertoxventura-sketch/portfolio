@@ -190,24 +190,6 @@ const layouts: Record<string, StudyLayout> = {
           body: "Placeholder",
           slot: true,
         },
-        {
-          id: "findings",
-          label: "Findings",
-          insights: [
-            {
-              title: "Platforms Verify Accounts, Not Identities",
-              body: "Common verification methods, such as email and phone verification, leave room for inauthentic accounts like bots, spam, and impersonators, weakening user trust in the platform.",
-            },
-            {
-              title: "Users Rely on Platforms Not Built for Roommate Search",
-              body: "Without roommate-specific search and matching tools, users must manually find, compare, and evaluate potential roommates, making the process time-consuming and inefficient.",
-            },
-            {
-              title: "Dedicated Roommate Platforms Feel Outdated and Inactive",
-              body: "Outdated interfaces can make platforms feel less trustworthy, discouraging users from engaging with potential roommates.",
-            },
-          ],
-        },
       ],
     },
     finalTitle: "PadPal",
@@ -225,7 +207,7 @@ const layouts: Record<string, StudyLayout> = {
     aheadTitle: "Looking Ahead",
     aheadBody: ["Placeholder"],
     synthesis: {
-      title: "Affinity Mapping + Information Architecture",
+      title: "Information Architecture",
       body: "I created an in-depth user flow and an information architecture with affinity mapping to explore potential versions of PadPal. This process ensured that the app effectively addressed every stage of the user journey, from onboarding to user interactions, creating a seamless and intuitive experience.",
     },
   },
