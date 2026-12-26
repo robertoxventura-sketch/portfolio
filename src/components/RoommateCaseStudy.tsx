@@ -65,6 +65,11 @@ type StudyLayout = {
   aheadTitle?: string;
   aheadBody?: string[];
   synthesis?: { title: string; body: string };
+  ideation?: {
+    title: string;
+    body: string[];
+    images: { src: string; alt: string; width: number; height: number }[];
+  };
 };
 
 const layouts: Record<string, StudyLayout> = {
@@ -209,6 +214,39 @@ const layouts: Record<string, StudyLayout> = {
     synthesis: {
       title: "Information Architecture",
       body: "I created an in-depth user flow and an information architecture with affinity mapping to explore potential versions of PadPal. This process ensured that the app effectively addressed every stage of the user journey, from onboarding to user interactions, creating a seamless and intuitive experience.",
+    },
+    ideation: {
+      title: "Low-fidelity wireframes",
+      body: [
+        "I began with low-fidelity wireframes and progressed to high-fidelity designs through multiple iterative cycles, drawing inspiration from successful pairing apps like Bumble, Hinge, and Tinder. Each design decision was purposefully made, grounded in extensive research on user-preferred features with proven effectiveness.",
+        "Once the foundation was established, I conducted informal interviews with users of diverse ages and social backgrounds to gather feedback and identify opportunities for improvement. Shown below are a few of the designs I presented to them:",
+      ],
+      images: [
+        {
+          src: "/padpal/lofi-1.png",
+          alt: "Low-fidelity wireframe of the PadPal marketing message and sign-in screen.",
+          width: 375,
+          height: 667,
+        },
+        {
+          src: "/padpal/lofi-2.png",
+          alt: "Low-fidelity wireframe of the age question in the preference survey.",
+          width: 375,
+          height: 667,
+        },
+        {
+          src: "/padpal/lofi-3.png",
+          alt: "Low-fidelity wireframe of a candidate profile with budget, move-out date, and biography.",
+          width: 375,
+          height: 667,
+        },
+        {
+          src: "/padpal/lofi-4.png",
+          alt: "Low-fidelity wireframe of a match list with placeholder profiles.",
+          width: 375,
+          height: 667,
+        },
+      ],
     },
   },
   "tokyo-afterfall": {
@@ -969,7 +1007,21 @@ function InsightSnap({ kind }: { kind: "contrast" | "hud" | "color" | "audio" })
   );
 }
 
-function ExpandableImage({ src, alt }: { src: string; alt: string }) {
+function ExpandableImage({
+  src,
+  alt,
+  framed = false,
+  crisp = false,
+  width = 1024,
+  height = 626,
+}: {
+  src: string;
+  alt: string;
+  framed?: boolean;
+  crisp?: boolean;
+  width?: number;
+  height?: number;
+}) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -995,13 +1047,13 @@ function ExpandableImage({ src, alt }: { src: string; alt: string }) {
       <button
         ref={triggerRef}
         type="button"
-        className="cs-zoom"
+        className={`cs-zoom${framed ? " is-framed" : ""}`}
         aria-label={`View larger: ${alt}`}
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        <img src={src} alt="" width={1024} height={626} decoding="async" />
+        <img src={src} alt="" width={width} height={height} decoding="async" />
         <span className="cs-zoom-cue" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2" />
@@ -1016,11 +1068,11 @@ function ExpandableImage({ src, alt }: { src: string; alt: string }) {
                 role="dialog"
                 aria-modal="true"
                 aria-label={alt}
-                className="cs-lightbox"
+                className={`cs-lightbox${crisp ? " is-crisp" : ""}`}
                 onClick={(event) => event.stopPropagation()}
               >
                 <p className="sr-only">Expanded image. Press Escape to close.</p>
-                <img src={src} alt={alt} width={1024} height={626} />
+                <img className={crisp ? "is-crisp" : undefined} src={src} alt={alt} width={width} height={height} />
                 <button ref={closeRef} type="button" className="cs-lightbox-close" aria-label="Close" onClick={() => setOpen(false)}>
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -1054,14 +1106,24 @@ function FactValue({ value }: { value: string }) {
   );
 }
 
+type PageSection = { id: string; label: string; children?: { id: string; label: string }[] };
+
 export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
   const layout = layouts[study.id];
   const editorial = Boolean(layout?.editorial);
-  const pageSections = [
+  const pageSections: PageSection[] = [
     ...leadSections.filter((section) => section.id !== "background" || layout?.backgroundTitle),
     ...(layout?.solutions?.length ? [{ id: "solution", label: "Solution" }] : []),
     ...(layout?.research ? [{ id: "research", label: "Research" }] : []),
-    ...(layout?.synthesis ? [{ id: "synthesis", label: "Synthesis" }] : []),
+    ...(layout?.synthesis
+      ? [
+          {
+            id: "synthesis",
+            label: "Synthesis",
+            ...(layout.ideation ? { children: [{ id: "ideation", label: "Ideation" }] } : {}),
+          },
+        ]
+      : []),
     ...tailSections.map((section) =>
       section.id === "impact" && layout?.impactLabel ? { ...section, label: layout.impactLabel } : section,
     ),
@@ -1082,7 +1144,9 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
     };
   }, [editorial]);
 
-  const sectionKey = pageSections.map((section) => section.id).join(" ");
+  const sectionKey = pageSections
+    .flatMap((section) => [section.id, ...(section.children?.map((child) => child.id) ?? [])])
+    .join(" ");
 
   useEffect(() => {
     const ids = sectionKey.split(" ");
@@ -1163,22 +1227,52 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
             const researchOpen =
               section.id === "research" &&
               (active === "research" || layout?.research?.groups.some((group) => group.id === active));
+            const childActive = section.children?.some((child) => child.id === active) ?? false;
             const isActive = section.id === "research" ? researchOpen : active === section.id;
-            return (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                aria-current={isActive ? "location" : undefined}
-                className={
-                  editorial
-                    ? "cs-tokyo-toc-link"
-                    : `py-1.5 font-sans text-[15px] tracking-normal no-underline transition-colors ${
-                        isActive ? "font-medium text-[#1e1a15]" : "text-[#b0b0b0] hover:text-[#1e1a15]"
-                      }`
-                }
-              >
-                {section.label}
-              </a>
+            const links = (
+              <>
+                <a
+                  href={`#${section.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={
+                    editorial
+                      ? `cs-tokyo-toc-link${childActive ? " is-open" : ""}`
+                      : `py-1.5 font-sans text-[15px] tracking-normal no-underline transition-colors ${
+                          isActive || childActive ? "font-medium text-[#1e1a15]" : "text-[#b0b0b0] hover:text-[#1e1a15]"
+                        }`
+                  }
+                >
+                  {section.label}
+                </a>
+                {section.children?.map((child) => {
+                  const nestedActive = active === child.id;
+                  return (
+                    <a
+                      key={child.id}
+                      href={`#${child.id}`}
+                      aria-current={nestedActive ? "location" : undefined}
+                      className={
+                        editorial
+                          ? "cs-tokyo-toc-link is-sub"
+                          : `py-1 pl-3 font-sans text-[14px] tracking-normal no-underline transition-colors ${
+                              nestedActive ? "font-medium text-[#1e1a15]" : "text-[#b0b0b0] hover:text-[#1e1a15]"
+                            }`
+                      }
+                    >
+                      {child.label}
+                    </a>
+                  );
+                })}
+              </>
+            );
+            return section.children?.length ? (
+              <div key={section.id} className={editorial ? "cs-tokyo-toc-group" : "flex flex-col"}>
+                {links}
+              </div>
+            ) : (
+              <span key={section.id} className="contents">
+                {links}
+              </span>
             );
           })}
           </div>
@@ -1497,6 +1591,36 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
             </h2>
             <p className="font-sans text-[17px] leading-[1.65] text-[#404040]">{layout.synthesis.body}</p>
             <InformationArchitecture />
+          </section>
+        ) : null}
+
+        {layout.ideation ? (
+          <section id="ideation" className="mb-20 scroll-mt-8">
+            <p className={`cs-section-label mb-5 font-mono text-[14px] font-medium tracking-normal ${active === "ideation" ? "text-[var(--brand)]" : "text-[#8a8a8a]"}`}>
+              Ideation
+            </p>
+            <h2 className="mb-6 font-sans text-[clamp(28px,3.5vw,36px)] font-medium leading-[1.15] tracking-[-0.035em]">
+              {layout.ideation.title}
+            </h2>
+            <div className="flex flex-col gap-4">
+              {layout.ideation.body.map((paragraph) => (
+                <p key={paragraph} className="m-0 font-sans text-[17px] leading-[1.65] text-[#404040]">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <div className="cs-wireframes">
+              {layout.ideation.images.map((image) => (
+                <ExpandableImage
+                  key={image.src}
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  crisp
+                />
+              ))}
+            </div>
           </section>
         ) : null}
 

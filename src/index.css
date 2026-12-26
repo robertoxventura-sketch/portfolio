@@ -694,6 +694,82 @@ body {
   font-weight: 500;
 }
 
+.cs-tokyo-toc-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.cs-tokyo-toc-link.is-open {
+  color: #1e1a15;
+}
+
+.cs-tokyo-toc-link.is-sub {
+  padding-left: 14px;
+  color: rgba(30, 26, 21, 0.45);
+}
+
+.cs-zoom.is-framed {
+  margin-top: 28px;
+  overflow: hidden;
+  border: 1px solid #e6e2dc;
+  border-radius: 16px;
+  background: #f4f5f6;
+}
+
+.cs-zoom.is-framed img {
+  background: #f7f6f4;
+}
+
+.cs-wireframes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 28px;
+  padding: 20px 16px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #e6e2dc;
+  border-radius: 16px;
+  background: #f4f5f6;
+  box-sizing: border-box;
+}
+
+.cs-wireframes .cs-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  width: auto;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.cs-wireframes .cs-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cs-lightbox.is-crisp {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 64px);
+  max-height: calc(100dvh - 64px);
+}
+
+.cs-lightbox img.is-crisp {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 64px);
+  max-height: calc(100dvh - 64px);
+}
+
 .cs-tokyo-open {
   width: 100%;
   margin: 28px 0 112px;
