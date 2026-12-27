@@ -210,7 +210,7 @@ const layouts: Record<string, StudyLayout> = {
     finalBody:
       "The high-fidelity Figma prototype simulates the experience of a returning user logging into PadPal, showcasing how users can discover compatible roommates, explore profiles, and connect with potential matches.",
     prototypeEmbed:
-      "https://embed.figma.com/proto/txPVDJMpXtP82WFM3THG9r/PadPal?node-id=89-2&scaling=min-zoom&content-scaling=fixed&page-id=4%3A11&starting-point-node-id=89%3A2&show-proto-sidebar=1&embed-host=share",
+      "https://embed.figma.com/proto/txPVDJMpXtP82WFM3THG9r/PadPal?node-id=89-2&scaling=min-zoom&content-scaling=fixed&page-id=4%3A11&starting-point-node-id=89%3A2&show-proto-sidebar=0&embed-host=share",
     impactLabel: "Reflection",
     impactTitle: "What I Learned",
     impactBody: "Placeholder",
