@@ -27,6 +27,7 @@ type StudyLayout = {
   railNote?: string;
   facts?: { label: string; value: string }[];
   prototype?: string;
+  prototypeEmbed?: string;
   overview?: string;
   tags: string[];
   meta: { label: string; value: string }[];
@@ -57,6 +58,7 @@ type StudyLayout = {
       competitors?: { name: string; cover?: string; logo?: boolean; logoSurface?: "dark"; logoFit?: "word"; body: string; features: string[]; limitations: string[] }[];
     }[];
   };
+  finalLabel?: string;
   finalTitle: string;
   finalBody?: ReactNode;
   impactLabel?: string;
@@ -112,10 +114,16 @@ const layouts: Record<string, StudyLayout> = {
       {
         title: "Mandatory Identity Verification",
         body: "Before accessing roommate discovery, users complete an identity verification process that compares a live selfie with a submitted government-issued ID. This requirement helps establish that users are representing their identities accurately before interacting with potential roommates.",
+        image: "/padpal-identity-verification.mp4",
+        frame: "1804 / 1080",
+        playback: true,
       },
       {
         title: "Streamlined Roommate Evaluation",
         body: "Users browse compatible candidates through a swipe-based discovery feed featuring profiles that highlight personal interests and living preferences. Visual feedback and onboarding guidance help users navigate profiles and evaluate potential roommates more efficiently.",
+        image: "/padpal-roommate-evaluation.mp4",
+        frame: "1804 / 1080",
+        playback: true,
       },
     ],
     research: {
@@ -197,15 +205,12 @@ const layouts: Record<string, StudyLayout> = {
         },
       ],
     },
+    finalLabel: "Final prototype",
     finalTitle: "PadPal",
-    finalBody: (
-      <>
-        The live PadPal product brings together a{" "}
-        <strong className="font-semibold text-[#1e1a15]">preference survey</strong> that filters candidates and ranks
-        compatible matches, and <strong className="font-semibold text-[#1e1a15]">identity verification</strong> that
-        confirms a user before they can connect.
-      </>
-    ),
+    finalBody:
+      "The high-fidelity Figma prototype simulates the experience of a returning user logging into PadPal, showcasing how users can discover compatible roommates, explore profiles, and connect with potential matches.",
+    prototypeEmbed:
+      "https://embed.figma.com/proto/txPVDJMpXtP82WFM3THG9r/PadPal?node-id=89-2&scaling=min-zoom&content-scaling=fixed&page-id=4%3A11&starting-point-node-id=89%3A2&show-proto-sidebar=1&embed-host=share",
     impactLabel: "Reflection",
     impactTitle: "What I Learned",
     impactBody: "Placeholder",
@@ -1124,9 +1129,11 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
           },
         ]
       : []),
-    ...tailSections.map((section) =>
-      section.id === "impact" && layout?.impactLabel ? { ...section, label: layout.impactLabel } : section,
-    ),
+    ...tailSections.map((section) => {
+      if (section.id === "impact" && layout?.impactLabel) return { ...section, label: layout.impactLabel };
+      if (section.id === "final-product" && layout?.finalLabel) return { ...section, label: layout.finalLabel };
+      return section;
+    }),
   ];
   const [active, setActive] = useState(pageSections[0].id);
   const next = cases.filter((item) => item.id !== study.id);
@@ -1626,13 +1633,23 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
 
         <section id="final-product" className="mb-20 scroll-mt-8">
           <p className={`cs-section-label mb-5 font-mono text-[14px] font-medium tracking-normal ${active === "final-product" ? "text-[var(--brand)]" : "text-[#8a8a8a]"}`}>
-            Final product
+            {layout.finalLabel ?? "Final product"}
           </p>
           <h2 className="mb-6 font-sans text-[clamp(28px,3.5vw,36px)] font-medium leading-[1.15] tracking-[-0.035em]">
             {layout.finalTitle}
           </h2>
           <p className="mb-6 font-sans text-[17px] leading-[1.65] text-[#404040]">{layout.finalBody ?? study.desc}</p>
-          {layout.prototype ? (
+          {layout.prototypeEmbed ? (
+            <div className="cs-figma-embed">
+              <iframe
+                title={`${layout.finalTitle} high-fidelity Figma prototype`}
+                src={layout.prototypeEmbed}
+                allowFullScreen
+                allow="fullscreen"
+                loading="lazy"
+              />
+            </div>
+          ) : layout.prototype ? (
             <LoopingClip src={layout.prototype} alt={study.title} playback />
           ) : visual ? (
             <figure className="m-0">
