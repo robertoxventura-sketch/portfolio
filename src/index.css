@@ -772,18 +772,8 @@ body {
   object-fit: contain;
 }
 
-.cs-lightbox.is-crisp {
-  width: auto;
-  height: auto;
-  max-width: calc(100vw - 64px);
-  max-height: calc(100dvh - 64px);
-}
-
-.cs-lightbox img.is-crisp {
-  width: auto;
-  height: auto;
-  max-width: calc(100vw - 64px);
-  max-height: calc(100dvh - 64px);
+.cs-lightbox-stage img.is-crisp {
+  image-rendering: auto;
 }
 
 .cs-tokyo-open {
@@ -961,6 +951,8 @@ body {
 }
 
 .cs-clip:hover .cs-clip-controls,
+.cs-expand:hover .cs-clip-controls,
+.cs-expand:focus-within .cs-clip-controls,
 .cs-clip-controls:focus-within,
 .cs-clip-controls[data-open="true"] {
   opacity: 1;
@@ -996,6 +988,42 @@ body {
   height: 16px;
 }
 
+.cs-expand {
+  position: relative;
+  cursor: pointer;
+}
+
+.cs-expand .cs-clip,
+.cs-expand .cs-clip video {
+  pointer-events: none;
+}
+
+.cs-expand .cs-clip-scrub,
+.cs-expand .cs-clip-controls,
+.cs-expand .cs-clip-btn {
+  pointer-events: auto;
+}
+
+.cs-expand-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cs-expand .cs-clip {
+  position: relative;
+  z-index: 2;
+}
+
+.cs-expand-hit:focus-visible {
+  outline: 2px solid #1e1a15;
+  outline-offset: 4px;
+}
+
 .cs-zoom {
   position: relative;
   display: block;
@@ -1006,7 +1034,20 @@ body {
   border: 0;
   background: none;
   color: inherit;
-  cursor: zoom-in;
+  cursor: pointer;
+}
+
+.cs-zoom-flush {
+  margin: 0;
+}
+
+.cs-zoom-audit {
+  margin: 12px 0;
+}
+
+.cs-zoom-audit img {
+  border-radius: 6px;
+  object-fit: cover;
 }
 
 .cs-zoom img {
@@ -1021,98 +1062,60 @@ body {
   outline-offset: 4px;
 }
 
-.cs-zoom-cue {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 8px;
-  background: rgba(20, 20, 20, 0.72);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-  opacity: 0;
-  transform: translateY(-2px);
-  transition: opacity 0.14s, transform 0.14s;
-  pointer-events: none;
-}
-
-.cs-zoom-cue svg {
-  width: 15px;
-  height: 15px;
-}
-
-.cs-zoom:is(:hover, :focus-visible) .cs-zoom-cue {
-  opacity: 1;
-  transform: none;
-}
-
 .cs-lightbox-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 100;
   display: grid;
   place-items: center;
-  padding: 16px;
-  background: rgba(0, 0, 0, 0.78);
-}
-
-.cs-lightbox {
-  width: min(1440px, calc(100vw - 64px));
-  height: min(860px, calc(100dvh - 64px));
-}
-
-.cs-lightbox img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 10px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
-}
-
-.cs-lightbox-close {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #fff;
+  padding: 32px 24px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px) saturate(0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(0.92);
   cursor: pointer;
 }
 
-.cs-lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.12);
+.cs-lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(1120px, calc(100vw - 48px));
+  max-height: calc(100dvh - 64px);
+  transform-origin: center center;
+  transition: transform 0.36s cubic-bezier(0.22, 0.8, 0.2, 1);
+  cursor: default;
 }
 
-.cs-lightbox-close:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+.cs-lightbox-stage img,
+.cs-lightbox-stage video,
+.cs-lightbox-stage .cs-clip {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100dvh - 64px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
 }
 
-.cs-lightbox-close svg {
-  width: 18px;
-  height: 18px;
+.cs-lightbox-stage .cs-clip {
+  width: min(1120px, calc(100vw - 48px));
+  overflow: hidden;
+  background: #000;
 }
 
-@media (hover: none) {
-  .cs-zoom-cue {
-    opacity: 1;
-    transform: none;
-  }
+.cs-lightbox-stage .cs-clip video {
+  width: 100%;
+  max-height: calc(100dvh - 64px);
+  border-radius: 12px;
+}
+
+.cs-lightbox-stage .cs-clip-controls {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-zoom-cue {
+  .cs-lightbox-stage {
     transition: none;
   }
 }

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { cases, type CaseStudy } from "../data/cases";
 import { posterSrc, useNearViewport, usePrefersReducedMotion } from "../lib/media";
 import { CoverMedia } from "./CoverMedia";
 import { CaseStudyDock } from "./FolderDock";
 import { InformationArchitecture, InterviewExplorer } from "./InterviewExplorer";
+import { MediaLightbox } from "./MediaLightbox";
 
 const leadSections = [
   { id: "overview", label: "Overview" },
@@ -824,6 +824,67 @@ function LoopingClip({
   );
 }
 
+function ExpandableClip({
+  src,
+  alt,
+  sound = false,
+  active = true,
+  playback = false,
+  frame,
+  playInView = false,
+}: {
+  src: string;
+  alt: string;
+  sound?: boolean;
+  active?: boolean;
+  playback?: boolean;
+  frame?: string;
+  playInView?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const hitRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      return;
+    }
+    if (!wasOpen.current) return;
+    wasOpen.current = false;
+    hitRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  return (
+    <>
+      <div ref={triggerRef} className="cs-expand">
+        <button
+          ref={hitRef}
+          type="button"
+          className="cs-expand-hit"
+          aria-label={`View larger: ${alt}`}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => setOpen(true)}
+        />
+        <LoopingClip
+          src={src}
+          alt={alt}
+          sound={sound}
+          active={active && !open}
+          playback={playback}
+          frame={frame}
+          playInView={playInView}
+        />
+      </div>
+      <MediaLightbox open={open} label={alt} sourceRef={triggerRef} onClose={() => setOpen(false)}>
+        <LoopingClip src={src} alt={alt} sound={sound} playback frame={frame} />
+      </MediaLightbox>
+    </>
+  );
+}
+
 function AuditPoint({ text }: { text: string }) {
   const split = text.indexOf(": ");
   if (split === -1) return text;
@@ -922,7 +983,7 @@ function SolutionCarousel({ items }: { items: NonNullable<StudyLayout["solutions
               >
                 {slide.image ? (
                   solutionVideo.test(slide.image) ? (
-                    <LoopingClip
+                    <ExpandableClip
                       src={slide.image}
                       alt={slide.title}
                       sound={slide.sound}
@@ -932,15 +993,7 @@ function SolutionCarousel({ items }: { items: NonNullable<StudyLayout["solutions
                       playInView
                     />
                   ) : (
-                    <figure className="m-0 overflow-hidden">
-                      <img
-                        src={slide.image}
-                        alt={slide.title}
-                        className="aspect-video w-full object-cover"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </figure>
+                    <ExpandableImage src={slide.image} alt={slide.title} className="cs-zoom-flush" />
                   )
                 ) : (
                   <MediaSlot label="Image" className="h-full w-full" />
@@ -1019,6 +1072,7 @@ function ExpandableImage({
   crisp = false,
   width = 1024,
   height = 626,
+  className = "",
 }: {
   src: string;
   alt: string;
@@ -1026,25 +1080,20 @@ function ExpandableImage({
   crisp?: boolean;
   width?: number;
   height?: number;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKey);
-      triggerRef.current?.focus();
-    };
+    if (open) {
+      wasOpen.current = true;
+      return;
+    }
+    if (!wasOpen.current) return;
+    wasOpen.current = false;
+    triggerRef.current?.focus({ preventScroll: true });
   }, [open]);
 
   return (
@@ -1052,42 +1101,17 @@ function ExpandableImage({
       <button
         ref={triggerRef}
         type="button"
-        className={`cs-zoom${framed ? " is-framed" : ""}`}
+        className={`cs-zoom${framed ? " is-framed" : ""}${className ? ` ${className}` : ""}`}
         aria-label={`View larger: ${alt}`}
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
         <img src={src} alt="" width={width} height={height} decoding="async" />
-        <span className="cs-zoom-cue" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2" />
-            <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </span>
       </button>
-      {open
-        ? createPortal(
-            <div className="cs-lightbox-backdrop" onClick={() => setOpen(false)}>
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label={alt}
-                className={`cs-lightbox${crisp ? " is-crisp" : ""}`}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <p className="sr-only">Expanded image. Press Escape to close.</p>
-                <img className={crisp ? "is-crisp" : undefined} src={src} alt={alt} width={width} height={height} />
-                <button ref={closeRef} type="button" className="cs-lightbox-close" aria-label="Close" onClick={() => setOpen(false)}>
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </button>
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
+      <MediaLightbox open={open} label={alt} sourceRef={triggerRef} onClose={() => setOpen(false)}>
+        <img className={crisp ? "is-crisp" : undefined} src={src} alt={alt} width={width} height={height} />
+      </MediaLightbox>
     </>
   );
 }
@@ -1532,13 +1556,7 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
                               <img src={competitor.cover} alt="" />
                             </div>
                           ) : (
-                            <img
-                              src={competitor.cover}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                              className="cs-audit-cover"
-                            />
+                            <ExpandableImage src={competitor.cover} alt={competitor.name} className="cs-zoom-audit" />
                           )
                         ) : (
                           <MediaSlot label="Image" className="cs-audit-cover" />
@@ -1650,7 +1668,7 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
               />
             </div>
           ) : layout.prototype ? (
-            <LoopingClip src={layout.prototype} alt={study.title} playback />
+            <ExpandableClip src={layout.prototype} alt={study.title} playback />
           ) : visual ? (
             <figure className="m-0">
               <CoverMedia src={visual} alt={study.title} className="w-full rounded-2xl" />
