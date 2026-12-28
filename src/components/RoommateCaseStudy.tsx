@@ -196,13 +196,6 @@ const layouts: Record<string, StudyLayout> = {
             },
           ],
         },
-        {
-          id: "user-interviews",
-          label: "User interviews",
-          title: "Placeholder",
-          body: "Placeholder",
-          slot: true,
-        },
       ],
     },
     finalLabel: "Final prototype",
@@ -1069,7 +1062,6 @@ function ExpandableImage({
   src,
   alt,
   framed = false,
-  crisp = false,
   width = 1024,
   height = 626,
   className = "",
@@ -1077,7 +1069,6 @@ function ExpandableImage({
   src: string;
   alt: string;
   framed?: boolean;
-  crisp?: boolean;
   width?: number;
   height?: number;
   className?: string;
@@ -1110,7 +1101,68 @@ function ExpandableImage({
         <img src={src} alt="" width={width} height={height} decoding="async" />
       </button>
       <MediaLightbox open={open} label={alt} sourceRef={triggerRef} onClose={() => setOpen(false)}>
-        <img className={crisp ? "is-crisp" : undefined} src={src} alt={alt} width={width} height={height} />
+        <img src={src} alt={alt} width={width} height={height} />
+      </MediaLightbox>
+    </>
+  );
+}
+
+function ExpandableWireframes({
+  images,
+  label,
+}: {
+  images: { src: string; alt: string; width: number; height: number }[];
+  label: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      return;
+    }
+    if (!wasOpen.current) return;
+    wasOpen.current = false;
+    triggerRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="cs-wireframes"
+        aria-label={`View larger: ${label}`}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+      >
+        {images.map((image) => (
+          <img
+            key={image.src}
+            src={image.src}
+            alt=""
+            width={image.width}
+            height={image.height}
+            decoding="async"
+          />
+        ))}
+      </button>
+      <MediaLightbox open={open} label={label} sourceRef={triggerRef} onClose={() => setOpen(false)}>
+        <div className="cs-wireframes">
+          {images.map((image) => (
+            <img
+              key={image.src}
+              className="is-crisp"
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+            />
+          ))}
+        </div>
       </MediaLightbox>
     </>
   );
@@ -1634,18 +1686,7 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
                 </p>
               ))}
             </div>
-            <div className="cs-wireframes">
-              {layout.ideation.images.map((image) => (
-                <ExpandableImage
-                  key={image.src}
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  crisp
-                />
-              ))}
-            </div>
+            <ExpandableWireframes images={layout.ideation.images} label={layout.ideation.title} />
           </section>
         ) : null}
 
