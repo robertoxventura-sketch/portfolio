@@ -274,13 +274,6 @@ body {
   line-height: 1.4;
 }
 
-.cs-tokyo h3.cs-ahead {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
-}
-
 .cs-tokyo .cs-scroll-body p.font-sans,
 .cs-tokyo-overview-body {
   font-size: 15.4px;
@@ -426,12 +419,6 @@ body {
   letter-spacing: 0.08em;
   line-height: 1;
   text-transform: uppercase;
-}
-
-.cs-media-slot-fill {
-  height: 100%;
-  aspect-ratio: auto;
-  border-radius: 8px;
 }
 
 .cs-audit-cover.cs-media-slot {
@@ -642,19 +629,6 @@ body {
   font-synthesis: none;
   letter-spacing: 0;
   line-height: 1.2;
-}
-
-.cs-tokyo .cs-conclusion {
-  margin: 64px 0 0;
-  color: rgba(30, 26, 21, 0.28);
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 24px;
-  font-style: italic;
-  font-weight: 400;
-  font-synthesis: none;
-  letter-spacing: 0;
-  line-height: 1.2;
-  text-align: center;
 }
 
 .cs-tokyo-rail-note {

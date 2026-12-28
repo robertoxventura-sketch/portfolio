@@ -13,10 +13,7 @@ const leadSections = [
   { id: "problem", label: "Problem" },
 ];
 
-const tailSections = [
-  { id: "final-product", label: "Final product" },
-  { id: "impact", label: "Impact" },
-];
+const tailSections = [{ id: "final-product", label: "Final product" }];
 
 type StudyLayout = {
   editorial?: boolean;
@@ -54,18 +51,12 @@ type StudyLayout = {
       videos?: { title: string; href?: string }[];
       notes?: { index: string; title: string; body: string }[];
       image?: string;
-      insights?: { title: string; body: string; visual?: "contrast" | "hud" | "color" | "audio" }[];
       competitors?: { name: string; cover?: string; logo?: boolean; logoSurface?: "dark"; logoFit?: "word"; body: string; features: string[]; limitations: string[] }[];
     }[];
   };
   finalLabel?: string;
   finalTitle: string;
   finalBody?: ReactNode;
-  impactLabel?: string;
-  impactTitle: string;
-  impactBody: string;
-  aheadTitle?: string;
-  aheadBody?: string[];
   synthesis?: { title: string; body: string };
   ideation?: {
     title: string;
@@ -204,11 +195,6 @@ const layouts: Record<string, StudyLayout> = {
       "The high-fidelity Figma prototype simulates the experience of a returning user logging into PadPal, showcasing how users can discover compatible roommates, explore profiles, and connect with potential matches.",
     prototypeEmbed:
       "https://embed.figma.com/proto/txPVDJMpXtP82WFM3THG9r/PadPal?node-id=89-2&scaling=min-zoom&content-scaling=fixed&page-id=4%3A11&starting-point-node-id=89%3A2&show-proto-sidebar=0&embed-host=share",
-    impactLabel: "Reflection",
-    impactTitle: "What I Learned",
-    impactBody: "Placeholder",
-    aheadTitle: "Looking Ahead",
-    aheadBody: ["Placeholder"],
     synthesis: {
       title: "Information Architecture",
       body: "I created an in-depth user flow and an information architecture with affinity mapping to explore potential versions of PadPal. This process ensured that the app effectively addressed every stage of the user journey, from onboarding to user interactions, creating a seamless and intuitive experience.",
@@ -389,32 +375,6 @@ const layouts: Record<string, StudyLayout> = {
           title: "Listening to players with different visual needs.",
           body: "I conducted semi-structured interviews with 4 active gamers with visual impairments to understand how their visual needs shape handheld gameplay and where existing accessibility features fall short. I synthesized responses through affinity mapping to identify recurring patterns.",
         },
-        {
-          id: "findings",
-          label: "Findings",
-          insights: [
-            {
-              title: "Contrast stays locked",
-              body: "Menus and status sit at one contrast level, so details blend into the scene.",
-              visual: "contrast",
-            },
-            {
-              title: "The HUD does not scale",
-              body: "Health, objectives, and prompts stay small on a handheld screen.",
-              visual: "hud",
-            },
-            {
-              title: "Color carries the signal",
-              body: "Status and feedback often depend on hue alone, with no second cue.",
-              visual: "color",
-            },
-            {
-              title: "Menus stay silent",
-              body: "Choosing an action has no audio confirmation, so navigation depends on sight.",
-              visual: "audio",
-            },
-          ],
-        },
       ],
     },
     finalTitle: "Final Prototype",
@@ -431,15 +391,6 @@ const layouts: Record<string, StudyLayout> = {
         while preserving the core experience.
       </>
     ),
-    impactLabel: "Reflection",
-    impactTitle: "What I Learned",
-    impactBody:
-      "My own experience with astigmatism inspired Tokyo Afterfall, but hearing about other players' experiences helped me realize that visual accessibility exists on a spectrum. What works for one player may not work for another, and this project reminded me that being a designer starts with understanding people. It's my responsibility to look beyond my own experiences, listen to those I'm designing for, and create solutions that make experiences more accessible to everyone.",
-    aheadTitle: "Looking Ahead",
-    aheadBody: [
-      "I want to expand Tokyo Afterfall beyond visual accessibility by exploring visual auras that communicate audio cues for deaf and hard-of-hearing players, alongside haptic feedback, additional audio cues, and customizable instructions.",
-      "I also plan to leverage AI to develop a more interactive, playable prototype that allows participants to experience a complete game level. This would enable more realistic usability testing, helping me evaluate how accessibility features perform during actual gameplay and refine them based on player feedback.",
-    ],
   },
 };
 
@@ -465,9 +416,9 @@ export function ReadingProgress() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const impact = document.getElementById("impact");
-      const end = impact
-        ? Math.max(0, window.scrollY + impact.getBoundingClientRect().top - 32)
+      const lastSection = document.getElementById("final-product");
+      const end = lastSection
+        ? Math.max(0, window.scrollY + lastSection.getBoundingClientRect().top - 32)
         : document.documentElement.scrollHeight - window.innerHeight;
       const progress = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 1;
       setProgressReveal(bar, progress);
@@ -1025,39 +976,6 @@ function SolutionCarousel({ items }: { items: NonNullable<StudyLayout["solutions
   );
 }
 
-function InsightSnap({ kind }: { kind: "contrast" | "hud" | "color" | "audio" }) {
-  if (kind === "contrast") {
-    return (
-      <div className="flex h-[72px] w-[148px] items-center justify-center rounded-md bg-[#8d8983]">
-        <span className="font-sans text-[13px] tracking-wide text-[#9c9892]">HP 42</span>
-      </div>
-    );
-  }
-  if (kind === "hud") {
-    return (
-      <div className="relative h-[72px] w-[148px] rounded-md border border-[#1e1a15]/10 bg-white">
-        <span className="absolute right-2 top-2 h-1.5 w-8 rounded-full bg-[#1e1a15]/25" />
-        <span className="absolute right-2 top-5 font-sans text-[8px] text-[#1e1a15]/30">OBJ</span>
-      </div>
-    );
-  }
-  if (kind === "color") {
-    return (
-      <div className="flex items-center gap-3">
-        <span className="h-3.5 w-3.5 rounded-full bg-[#e23b2f]" />
-        <span className="h-3.5 w-3.5 rounded-full bg-[#2f9e44]" />
-        <span className="h-3.5 w-3.5 rounded-full bg-[#e23b2f]" />
-      </div>
-    );
-  }
-  return (
-    <div className="flex h-[72px] w-[148px] items-center rounded-md border border-[#1e1a15]/10 bg-white px-3">
-      <span className="mr-2 h-1.5 w-1.5 rounded-full bg-[#1e1a15]" />
-      <span className="font-sans text-[13px] text-[#1e1a15]">Continue</span>
-    </div>
-  );
-}
-
 function ExpandableImage({
   src,
   alt,
@@ -1206,7 +1124,6 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
         ]
       : []),
     ...tailSections.map((section) => {
-      if (section.id === "impact" && layout?.impactLabel) return { ...section, label: layout.impactLabel };
       if (section.id === "final-product" && layout?.finalLabel) return { ...section, label: layout.finalLabel };
       return section;
     }),
@@ -1635,24 +1552,6 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
                     ))}
                   </ul>
                 ) : null}
-                {group.insights ? (
-                  <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
-                    {group.insights.map((insight) => (
-                      <li
-                        key={insight.title}
-                        className="cs-spotlight flex flex-col gap-3.5 rounded-xl border border-[#1e1a15]/[0.08] bg-white px-3 pb-4 pt-3"
-                      >
-                        <div className="flex h-[120px] items-center justify-center overflow-hidden rounded-lg bg-[#f7f7f5] px-4 py-[18px]">
-                          {insight.visual ? <InsightSnap kind={insight.visual} /> : <MediaSlot label="Image" className="cs-media-slot-fill" />}
-                        </div>
-                        <div className="px-3 pb-2">
-                          <p className="mb-2 font-sans text-[16px] font-semibold leading-[1.3] text-[#1e1a15]">{insight.title}</p>
-                          <p className="m-0 font-sans text-[16px] leading-[1.55] text-[#404040]">{insight.body}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
               </div>
             ))}
           </section>
@@ -1718,40 +1617,6 @@ export function RoommateCaseStudy({ study }: { study: CaseStudy }) {
             <MediaSlot label="Image" />
           )}
         </section>
-
-        <section id="impact" className="mb-20 scroll-mt-8">
-          <p className={`cs-section-label mb-5 font-mono text-[14px] font-medium tracking-normal ${active === "impact" ? "text-[var(--brand)]" : "text-[#8a8a8a]"}`}>
-            {layout.impactLabel ?? "Impact"}
-          </p>
-          {layout.impactTitle ? (
-            layout.aheadTitle ? (
-              <h3 className="cs-ahead mb-3 font-sans text-[#1e1a15]">{layout.impactTitle}</h3>
-            ) : (
-              <h2 className="mb-6 font-sans text-[clamp(28px,3.5vw,36px)] font-medium leading-[1.15] tracking-[-0.035em]">
-                {layout.impactTitle}
-              </h2>
-            )
-          ) : null}
-          <p className="font-sans text-[17px] leading-[1.65] text-[#404040]">{layout.impactBody}</p>
-          {layout.aheadTitle && layout.aheadBody ? (
-            <>
-              <h3 className="cs-ahead mb-3 mt-10 font-sans text-[#1e1a15]">{layout.aheadTitle}</h3>
-              <div className="flex flex-col gap-4">
-                {layout.aheadBody.map((paragraph) => (
-                  <p key={paragraph} className="m-0 font-sans text-[17px] leading-[1.65] text-[#404040]">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </>
-          ) : null}
-        </section>
-
-        {editorial ? (
-          <p className="cs-conclusion">conclusion</p>
-        ) : (
-          <p className="mt-16 text-center font-sans text-2xl font-medium tracking-[-0.03em] text-[#1e1a15]/25">thanks for reading</p>
-        )}
 
         <div className="mt-14 border-t border-[#e7e2da] pt-14">
           <p className="font-mono text-[14px] font-medium tracking-normal text-[#b5b5b5]">
