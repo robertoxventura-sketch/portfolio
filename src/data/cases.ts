@@ -53,4 +53,18 @@ export const cases: CaseStudy[] = [
     hoverTags: ["Website Design", "Reunion Planning"],
     status: { label: "Delivered", tone: "delivered" },
   },
+  {
+    id: "padpal-test",
+    client: "padpal TEST",
+    title: "Roommate Matching Web App",
+    desc: "Ranks potential roommates by compatibility scores and verifies users by matching a live selfie to their photo ID.",
+    metrics: [{ value: "11→1", label: "tables unified" }],
+    image: "/padpal.webp?v=2",
+    cover: "/padpal-cover.mp4?v=2",
+    hero: "/padpal-demo.mp4",
+    hoverSummary:
+      "Ranks potential roommates by compatibility scores and verifies users by matching a live selfie to their photo ID.",
+    hoverTags: ["Responsive Web Application"],
+    status: { label: "Live", tone: "live" },
+  },
 ];

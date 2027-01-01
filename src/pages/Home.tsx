@@ -51,10 +51,11 @@ function viewFromLocation(state: unknown): HomeView {
   return "hero";
 }
 
-export function Home() {
+export function Home({ behindSheet = false }: { behindSheet?: boolean }) {
   const location = useLocation();
-  const [view, setView] = useState<HomeView>(() => viewFromLocation(location.state));
-  const [worksSettled, setWorksSettled] = useState(false);
+  const [view, setView] = useState<HomeView>(() => (behindSheet ? "works" : viewFromLocation(location.state)));
+  const [worksSettled, setWorksSettled] = useState(behindSheet);
+  const instantWorks = useRef(behindSheet);
   const viewRef = useRef(view);
   const settledRef = useRef(worksSettled);
   viewRef.current = view;
@@ -107,14 +108,16 @@ export function Home() {
   }, []);
 
   useEffect(() => {
+    if (behindSheet) return;
     const lock = view === "hero" || view === "hero-leaving" || view === "works-leaving" || !worksSettled;
     document.documentElement.style.overflow = lock ? "hidden" : "";
     return () => {
       document.documentElement.style.overflow = "";
     };
-  }, [view, worksSettled]);
+  }, [behindSheet, view, worksSettled]);
 
   useEffect(() => {
+    if (behindSheet) return;
     let down = 0;
     let up = 0;
     let coolUntil = 0;
@@ -174,7 +177,7 @@ export function Home() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchend", onTouchEnd);
     };
-  }, [goToHero, goToWorks]);
+  }, [behindSheet, goToHero, goToWorks]);
 
   return (
     <div className="relative isolate min-h-screen bg-background text-foreground overflow-x-clip">
@@ -207,6 +210,7 @@ export function Home() {
       <CaseGrid
         revealed={view === "works" || view === "works-leaving"}
         leaving={view === "works-leaving"}
+        instant={instantWorks.current}
         onSettled={onWorksSettled}
       />
 

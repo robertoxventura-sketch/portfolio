@@ -8,10 +8,12 @@ type Mode = "hidden" | "stacking" | "emerge" | "settled" | "leaving";
 export function CaseGrid({
   revealed,
   leaving,
+  instant = false,
   onSettled,
 }: {
   revealed: boolean;
   leaving: boolean;
+  instant?: boolean;
   onSettled: () => void;
 }) {
   const [mode, setMode] = useState<Mode>("hidden");
@@ -23,6 +25,11 @@ export function CaseGrid({
     }
     if (leaving) {
       setMode("leaving");
+      return;
+    }
+    if (instant) {
+      setMode("settled");
+      onSettled();
       return;
     }
 
@@ -65,7 +72,7 @@ export function CaseGrid({
       window.clearTimeout(toEmerge);
       window.clearTimeout(toSettled);
     };
-  }, [revealed, leaving, onSettled]);
+  }, [revealed, leaving, instant, onSettled]);
 
   useEffect(() => {
     if (mode !== "leaving") return;
