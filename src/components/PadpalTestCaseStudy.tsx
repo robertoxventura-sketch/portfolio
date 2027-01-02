@@ -40,11 +40,17 @@ type StudyLayout = {
   backgroundNote?: string;
   problemTitle: string;
   problemBody: ReactNode;
+  problemClose?: string;
   northStarLabel?: string;
-  northStar: string;
+  northStar?: string;
   solutionTitle?: string;
+  solutionPoints?: { title: string; body: string }[];
   solutions?: { title: string; body: string; image?: string; sound?: boolean; frame?: string; playback?: boolean }[];
   research?: {
+    title?: string;
+    body?: string;
+    quote?: { text: string; attribution: string; source: string; href: string; date: string };
+    closing?: string;
     groups: {
       id: string;
       label: string;
@@ -60,6 +66,7 @@ type StudyLayout = {
       notes?: { index: string; title: string; body: string }[];
       image?: string;
       competitors?: { name: string; cover?: string; logo?: boolean; logoSurface?: "dark"; logoFit?: "word"; body: string; features: string[]; limitations: string[] }[];
+      columns?: { label: string; items: { name: string; body: string }[] }[];
     }[];
   };
   finalLabel?: string;
@@ -96,13 +103,21 @@ const layouts: Record<string, StudyLayout> = {
       { label: "Roles", value: "Product Designer\nSoftware Engineer" },
       { label: "Team", value: "Roberto Ventura\nHiyab Woldegebriel" },
     ],
-    problemTitle: "Finding a compatible roommate can be time-consuming and uncertain.",
+    problemTitle: "It’s hard to pick a roommate when you can’t tell who’s compatible, or who’s real.",
     problemBody:
-      "People commonly turn to social media and dedicated roommate-matching platforms to find potential roommates. However, social media often lacks effective ways to identify candidates who meet essential living requirements and personal preferences, while inconsistent identity verification across both types of platforms creates uncertainty about who users are interacting with. These limitations can prolong the roommate search process and make it difficult for users to confidently evaluate potential roommates.",
-    northStarLabel: "Design challenge",
-    northStar:
-      "How might we help people efficiently identify compatible roommates while increasing confidence in who they are interacting with?",
-    solutionTitle: "Compatibility, verification, and evaluation",
+      "Finding a roommate online means deciding whether to live with a stranger. Roommate platforms often make verification optional, so you’re left wondering who you’re really talking to. Social media is a popular alternative, and it can give you a better sense of whether someone’s real, but finding a compatible match takes hours of manual searching and outreach.",
+    problemClose: "Neither does both, so I designed PadPal to bring trust and compatibility together.",
+    solutionTitle: "Verify first, then match.",
+    solutionPoints: [
+      {
+        title: "Know who’s real",
+        body: "Each person matches a live selfie to their photo ID during onboarding, so you join a community where everyone’s verified.",
+      },
+      {
+        title: "Know who’s compatible",
+        body: "A survey separates dealbreakers from preferences. Dealbreakers filter people out, and preferences rank who’s left.",
+      },
+    ],
     solutions: [
       {
         title: "Compatibility-Based Matching",
@@ -127,71 +142,45 @@ const layouts: Record<string, StudyLayout> = {
       },
     ],
     research: {
+      title: "Trust and fit were both left to chance.",
+      body: "I read public reviews and posts, then compared four competitors.",
+      quote: {
+        text: "“I am always suspicious of the people that I talk to.”",
+        attribution: "Giulia Tesoriere, on using Facebook housing groups",
+        source: "Deseret News",
+        href: "https://www.yahoo.com/news/us/articles/housing-hustle-students-summers-scam-212717660.html",
+        date: "June 2026",
+      },
+      closing: "So PadPal had to do both.",
       groups: [
         {
           id: "competitive-analysis",
           label: "Competitive analysis",
-          lead: true,
-          body: "I selected two social platforms, Facebook Groups and Reddit, and two dedicated roommate-search platforms, Roommates.com and SpareRoom, to evaluate how existing services support compatibility assessment and identity verification. These platforms were chosen for their distinct approaches to roommate discovery, ranging from community-based listings to specialized search and matching tools, allowing me to compare how users identify, evaluate, and connect with potential roommates.",
-          featureLabel: "Pros",
-          limitationLabel: "Cons",
-          competitors: [
+          columns: [
             {
-              name: "Facebook Groups",
-              cover: "/competitors/facebook.svg",
-              logo: true,
-              body: "",
-              features: [
-                "Community-based discovery: Users can find roommate listings within location-specific housing groups.",
-                "Direct communication: Users can contact potential roommates through comments or Messenger.",
-              ],
-              limitations: [
-                "Limited Listing Filters: Facebook Groups often combine property listings and roommate requests within the same feed, requiring users seeking roommates to manually review irrelevant posts to identify suitable candidates.",
-                "Limited Identity Assurance: Facebook's account registration relies on email or phone number confirmation, which verifies access to contact information but does not establish whether users are accurately representing their real-world identities.",
+              label: "Direct competitors",
+              items: [
+                {
+                  name: "Roommates.com",
+                  body: "Email and phone verification is required, but ID verification is optional and paywalled, leaving room for inauthentic accounts.",
+                },
+                {
+                  name: "SpareRoom",
+                  body: "Filters cover basics like budget, age and smoking, but you can’t sort by compatibility, leaving users to compare profiles one by one.",
+                },
               ],
             },
             {
-              name: "Roommates.com",
-              cover: "/competitors/roommates.png",
-              logo: true,
-              logoSurface: "dark",
-              body: "",
-              features: [
-                "Roommate-Specific Filtering: Users can narrow their search based on criteria such as location, budget, and living preferences, helping identify potentially compatible roommates.",
-                "Compatibility Matching: The platform uses profile information and user preferences to suggest potential roommate matches.",
-              ],
-              limitations: [
-                "Optional Identity Verification: Users can access roommate-matching features without completing identity verification, leaving uncertainty about the identities of potential roommates.",
-                "Inconsistent Preference Matching: Users have reported receiving matches that conflict with their stated preferences, requiring additional effort to identify suitable roommates.",
-              ],
-            },
-            {
-              name: "SpareRoom",
-              cover: "/competitors/spareroom.svg",
-              logo: true,
-              logoFit: "word",
-              body: "",
-              features: [
-                "Advanced Search Filters: Users can narrow results by location, budget, and lifestyle preferences to identify suitable living arrangements.",
-                "Separate Search Categories: Users can browse available rooms and roommate-seeker listings separately, reducing irrelevant results and making searches more focused.",
-              ],
-              limitations: [
-                "Optional Paid Verification: Users can search for roommates and post listings without verifying their identity through government-issued identification, leaving uncertainty about who they are interacting with.",
-                "Restricted Communication: Free users face limitations when contacting newly posted listings, potentially delaying communication with prospective roommates.",
-              ],
-            },
-            {
-              name: "Reddit",
-              cover: "/competitors/reddit.svg",
-              logo: true,
-              body: "",
-              features: [
-                "Topic-Based Discovery: Users can find roommate requests and housing listings within subreddits focused on specific locations or topics.",
-                "Search & Post Filtering: Users can search by keywords and sort posts to locate relevant housing discussions.",
-              ],
-              limitations: [
-                "Limited Compatibility Filtering: Users cannot systematically filter roommate requests by essential living preferences, requiring them to manually evaluate potential candidates.",
-                "Limited Identity Assurance: Reddit's pseudonymous account system allows users to interact without publicly establishing their real-world identities, creating uncertainty when evaluating potential roommates.",
+              label: "Indirect competitors",
+              items: [
+                {
+                  name: "Facebook Groups",
+                  body: "Roommate searches and apartment listings share one unfiltered feed, so users have to sort through it manually.",
+                },
+                {
+                  name: "Reddit",
+                  body: "Anonymity is part of Reddit’s culture, so users rarely show who they really are. Their identities aren’t verified, and you can’t filter by preference.",
+                },
               ],
             },
           ],
@@ -204,10 +193,6 @@ const layouts: Record<string, StudyLayout> = {
       "The high-fidelity Figma prototype simulates the experience of a returning user logging into PadPal, showcasing how users can discover compatible roommates, explore profiles, and connect with potential matches.",
     prototypeEmbed:
       "https://embed.figma.com/proto/txPVDJMpXtP82WFM3THG9r/PadPal?node-id=89-2&scaling=min-zoom&content-scaling=fixed&page-id=4%3A11&starting-point-node-id=89%3A2&show-proto-sidebar=0&embed-host=share",
-    synthesis: {
-      title: "Information Architecture",
-      body: "I created an in-depth user flow and an information architecture with affinity mapping to explore potential versions of PadPal. This process ensured that the app effectively addressed every stage of the user journey, from onboarding to user interactions, creating a seamless and intuitive experience.",
-    },
     ideation: {
       title: "Low-fidelity wireframes",
       body: [
@@ -1095,6 +1080,37 @@ function ExpandableWireframes({
   );
 }
 
+function FramedImage({ src, alt }: { src: string; alt: string }) {
+  return (
+    <figure className="ppt-cs-frame">
+      <img src={src} alt={alt} decoding="async" />
+    </figure>
+  );
+}
+
+function FramedWireframes({
+  images,
+  label,
+}: {
+  images: { src: string; alt: string; width: number; height: number }[];
+  label: string;
+}) {
+  return (
+    <div className="cs-wireframes" role="group" aria-label={label}>
+      {images.map((image) => (
+        <img
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          decoding="async"
+        />
+      ))}
+    </div>
+  );
+}
+
 function FactValue({ value }: { value: string }) {
   return (
     <>
@@ -1147,7 +1163,7 @@ export function PadpalTestCaseStudy({
   const caseStudyLayout = study.id === "padpal-test";
   const pageSections: PageSection[] = caseStudyLayout
     ? [
-        { id: "overview", label: "Overview" },
+        { id: "problem", label: "Problem" },
         ...(layout?.solutions?.length ? [{ id: "solution", label: "Solution" }] : []),
         ...(layout?.research ? [{ id: "research", label: "Research" }] : []),
         ...(layout?.synthesis ? [{ id: "synthesis", label: "Synthesis" }] : []),
@@ -1350,6 +1366,12 @@ export function PadpalTestCaseStudy({
         {caseStudyLayout ? (
           <div className="ppt-cs">
             <nav className="ppt-cs-toc" aria-label="Project">
+              <button type="button" className="ppt-cs-back" onClick={close}>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M7.5 2.25 3.75 6 7.5 9.75" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Back
+              </button>
               <ul>
                 {pageSections.map((section) => (
                   <li key={section.id}>
@@ -1411,16 +1433,13 @@ export function PadpalTestCaseStudy({
               </header>
 
               <div className="ppt-cs-sections">
-                <section id="overview" className="ppt-cs-section">
+                <section id="problem" className="ppt-cs-section">
                   <div className="ppt-cs-block">
-                    <StudyKicker>Overview</StudyKicker>
+                    <StudyKicker>Problem</StudyKicker>
                     <h2 className="ppt-cs-heading">{layout.problemTitle}</h2>
                     <StudyCopy>
                       <p>{layout.problemBody}</p>
-                      <p>
-                        <span className="ppt-cs-kicker ppt-cs-kicker-inline">{layout.northStarLabel ?? "Design challenge"}</span>
-                        {layout.northStar}
-                      </p>
+                      {layout.problemClose ? <p>{layout.problemClose}</p> : null}
                     </StudyCopy>
                   </div>
                 </section>
@@ -1431,7 +1450,7 @@ export function PadpalTestCaseStudy({
                       <StudyKicker>Solution</StudyKicker>
                       <h2 className="ppt-cs-heading">{layout.solutionTitle ?? "Solution"}</h2>
                       <div className="ppt-cs-grid">
-                        {layout.solutions.map((item) => (
+                        {(layout.solutionPoints ?? layout.solutions).map((item) => (
                           <div key={item.title} className="ppt-cs-feature">
                             <h3>{item.title}</h3>
                             <StudyCopy>
@@ -1447,7 +1466,7 @@ export function PadpalTestCaseStudy({
                           <div key={`${item.title}-media`} className="ppt-cs-media-block">
                             <h3 className="ppt-cs-subhead">{item.title}</h3>
                             {solutionVideo.test(item.image) ? (
-                              <ExpandableClip
+                              <LoopingClip
                                 src={item.image}
                                 alt={item.title}
                                 sound={item.sound}
@@ -1456,7 +1475,7 @@ export function PadpalTestCaseStudy({
                                 playInView
                               />
                             ) : (
-                              <ExpandableImage src={item.image} alt={item.title} className="cs-zoom-flush" />
+                              <FramedImage src={item.image} alt={item.title} />
                             )}
                           </div>
                         ) : null,
@@ -1466,54 +1485,55 @@ export function PadpalTestCaseStudy({
                 ) : null}
 
                 {layout.research ? (
-                  <section id="research" className="ppt-cs-section">
-                    {layout.research.groups.map((group) => (
-                      <div key={group.id} id={group.id} className="ppt-cs-block">
+                  <section id="research" className="ppt-cs-section is-tight">
+                    <div className="ppt-cs-research-lead">
+                      <div className="ppt-cs-block">
                         <StudyKicker>Research</StudyKicker>
-                        <h2 className="ppt-cs-heading">{group.title ?? group.label}</h2>
-                        {group.body ? (
+                        {layout.research.title ? <h2 className="ppt-cs-heading">{layout.research.title}</h2> : null}
+                        {layout.research.body ? (
                           <StudyCopy>
-                            <p>{group.body}</p>
+                            <p>{layout.research.body}</p>
                           </StudyCopy>
                         ) : null}
-                        {group.competitors ? (
-                          <div className="ppt-cs-grid ppt-cs-grid-research">
-                            {group.competitors.map((competitor) => (
-                              <article key={competitor.name} className="ppt-cs-feature">
-                                {competitor.cover ? (
-                                  competitor.logo ? (
-                                    <div className={`ppt-cs-logo${competitor.logoSurface === "dark" ? " is-dark" : ""}${competitor.logoFit === "word" ? " is-word" : ""}`}>
-                                      <img src={competitor.cover} alt="" />
-                                    </div>
-                                  ) : (
-                                    <ExpandableImage src={competitor.cover} alt={competitor.name} className="cs-zoom-audit" />
-                                  )
-                                ) : null}
-                                <h3>{competitor.name}</h3>
-                                <div className="ppt-cs-audit">
-                                  <p className="ppt-cs-kicker">{group.featureLabel ?? "Pros"}</p>
-                                  <ul>
-                                    {competitor.features.map((feature) => (
-                                      <li key={feature}>
-                                        <AuditPoint text={feature} />
-                                      </li>
-                                    ))}
-                                  </ul>
-                                  <p className="ppt-cs-kicker">{group.limitationLabel ?? "Cons"}</p>
-                                  <ul>
-                                    {competitor.limitations.map((limitation) => (
-                                      <li key={limitation}>
-                                        <AuditPoint text={limitation} />
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              </article>
+                      </div>
+                      {layout.research.quote ? (
+                        <figure className="ppt-cs-quote">
+                          <blockquote>
+                            <p>{layout.research.quote.text}</p>
+                          </blockquote>
+                          <figcaption>
+                            {layout.research.quote.attribution},{" "}
+                            <a href={layout.research.quote.href} target="_blank" rel="noopener noreferrer">
+                              {layout.research.quote.source}
+                            </a>
+                            , {layout.research.quote.date}
+                          </figcaption>
+                        </figure>
+                      ) : null}
+                    </div>
+                    {layout.research.groups.map((group) => (
+                      <div key={group.id} id={group.id} className="ppt-cs-block">
+                        <h3 className="ppt-cs-sr-only">{group.title ?? group.label}</h3>
+                        {group.columns ? (
+                          <div className="ppt-cs-versus">
+                            {group.columns.map((column) => (
+                              <div key={column.label} className="ppt-cs-versus-col">
+                                <h4 className="ppt-cs-kicker">{column.label}</h4>
+                                {column.items.map((item) => (
+                                  <div key={item.name} className="ppt-cs-feature">
+                                    <h5 className="ppt-cs-subhead">{item.name}</h5>
+                                    <StudyCopy>
+                                      <p>{item.body}</p>
+                                    </StudyCopy>
+                                  </div>
+                                ))}
+                              </div>
                             ))}
                           </div>
                         ) : null}
                       </div>
                     ))}
+                    {layout.research.closing ? <p className="ppt-cs-takeaway">{layout.research.closing}</p> : null}
                   </section>
                 ) : null}
 
@@ -1541,7 +1561,7 @@ export function PadpalTestCaseStudy({
                         ))}
                       </StudyCopy>
                     </div>
-                    <ExpandableWireframes images={layout.ideation.images} label={layout.ideation.title} />
+                    <FramedWireframes images={layout.ideation.images} label={layout.ideation.title} />
                   </section>
                 ) : null}
 
@@ -1564,7 +1584,7 @@ export function PadpalTestCaseStudy({
                       />
                     </div>
                   ) : layout.prototype ? (
-                    <ExpandableClip src={layout.prototype} alt={study.title} playback />
+                    <LoopingClip src={layout.prototype} alt={study.title} playback />
                   ) : visual ? (
                     <figure className="ppt-cs-media">
                       <CoverMedia src={visual} alt={study.title} className="h-full w-full object-cover" />
@@ -1692,6 +1712,7 @@ export function PadpalTestCaseStudy({
             {layout.problemTitle}
           </h2>
           <p className="mb-5 font-sans text-[17px] leading-[1.65] text-[#404040]">{layout.problemBody}</p>
+          {layout.northStar ? (
           <div className={`cs-challenge rounded-xl border p-8${editorial ? " cs-spotlight border-[#1e1a15]/[0.08] bg-white" : " border-[#0066cc]/10 bg-[#0066cc]/[0.04]"}`}>
             <p className="mb-3 flex items-center gap-2.5 font-mono text-[12px] font-medium tracking-normal text-[#5a5248]">
               {layout.northStarLabel ? null : (
@@ -1705,6 +1726,7 @@ export function PadpalTestCaseStudy({
               {layout.northStar}
             </p>
           </div>
+          ) : null}
         </section>
 
         {layout.solutions?.length ? (

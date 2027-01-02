@@ -1989,16 +1989,13 @@ body {
   --ppt-link: #3584e5;
   --ppt-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --ppt-sans: Inter, ui-sans-serif, system-ui, sans-serif;
-  --ppt-measure: 385px;
-  --ppt-media: 52.75rem;
+  --ppt-col: 54.5rem;
   display: grid;
   align-items: start;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.75rem;
+  gap: 2rem;
   width: 100%;
-  max-width: 1120px;
   margin-inline: auto;
-  padding-top: 2.5rem;
   color: var(--ppt-muted);
   font-family: var(--ppt-sans);
   font-size: 16px;
@@ -2008,14 +2005,37 @@ body {
 }
 
 .ppt-cs-toc {
-  display: none;
-}
-
-.ppt-cs-toc ul {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0;
+  gap: 1.5rem;
+}
+
+.ppt-cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ppt-muted);
+  font-family: var(--ppt-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.36px;
+  cursor: pointer;
+}
+
+.ppt-cs-back:hover {
+  color: var(--ppt-ink);
+}
+
+.ppt-cs-toc ul {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2023,14 +2043,14 @@ body {
 
 .ppt-cs-toc a {
   display: block;
-  padding: 4px 0;
+  padding: 0;
   color: var(--ppt-muted);
   font-family: var(--ppt-sans);
   font-size: 16px;
   font-weight: 400;
   line-height: 19.36px;
   text-decoration: none;
-  text-transform: lowercase;
+  overflow-wrap: anywhere;
 }
 
 .ppt-cs-toc a:hover {
@@ -2044,13 +2064,15 @@ body {
 .ppt-cs-main {
   min-width: 0;
   width: 100%;
-  max-width: var(--ppt-media);
+  max-width: var(--ppt-col);
+  margin-inline: auto;
 }
 
 .ppt-cs-hero {
   display: flex;
   flex-direction: column;
   gap: 2.75rem;
+  padding-top: 2rem;
 }
 
 .ppt-cs-title,
@@ -2060,9 +2082,10 @@ body {
 .ppt-cs-block > .ppt-cs-copy,
 .ppt-cs-kicker,
 .ppt-cs-subhead,
+.ppt-cs-takeaway,
 .ppt-cs-next > .ppt-cs-kicker {
   width: 100%;
-  max-width: var(--ppt-media);
+  max-width: var(--ppt-col);
   margin-inline: 0;
 }
 
@@ -2090,7 +2113,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: var(--ppt-measure);
+  max-width: var(--ppt-col);
 }
 
 .ppt-cs-lead .ppt-cs-copy p {
@@ -2133,8 +2156,7 @@ body {
   gap: 1.21em;
 }
 
-.ppt-cs-copy p,
-.ppt-cs-audit li {
+.ppt-cs-copy p {
   margin: 0;
   color: var(--ppt-muted);
   font-family: var(--ppt-sans);
@@ -2168,7 +2190,6 @@ body {
   overflow: hidden;
   width: 100%;
   aspect-ratio: 2.11 / 1;
-  border: 2px solid #fff;
   border-radius: 12px;
   background: #fff;
   box-shadow: 8px 8px 50px rgba(187, 187, 187, 0.25);
@@ -2241,12 +2262,6 @@ body {
   text-transform: uppercase;
 }
 
-.ppt-cs-kicker-inline {
-  display: block;
-  max-width: none;
-  margin: 0 0 1.21em;
-}
-
 .ppt-cs-subhead,
 .ppt-cs-feature h3 {
   margin: 0;
@@ -2256,6 +2271,17 @@ body {
   font-weight: 400;
   letter-spacing: normal;
   line-height: 23.4px;
+}
+
+.ppt-cs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .ppt-cs-media-block .ppt-cs-subhead {
@@ -2274,89 +2300,140 @@ body {
   gap: 2.75rem;
 }
 
-.ppt-cs-logo {
-  display: grid;
-  place-items: center;
-  align-self: flex-start;
-  width: 36px;
-  height: 36px;
+.ppt-cs-section.is-tight {
+  gap: 0;
 }
 
-.ppt-cs-logo img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-}
-
-.ppt-cs-logo.is-dark,
-.ppt-cs-logo.is-word {
-  width: auto;
-  height: 36px;
-}
-
-.ppt-cs-logo.is-dark {
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #1e3d86;
-}
-
-.ppt-cs-logo.is-word img,
-.ppt-cs-logo.is-dark img {
-  width: auto;
-  height: 28px;
-}
-
-.ppt-cs-audit {
+.ppt-cs-research-lead {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 32px;
 }
 
-.ppt-cs-audit ul {
-  display: flex;
-  flex-direction: column;
-  gap: 1.21em;
-  margin: 0 0 12px;
-  padding: 0;
-  list-style: none;
+.ppt-cs-research-lead + .ppt-cs-block {
+  margin-top: 72px;
 }
 
-.ppt-cs-audit .cs-audit-point {
+.ppt-cs-takeaway {
+  margin: 48px 0 0;
   color: var(--ppt-ink);
+  font-family: var(--ppt-serif);
+  font-size: 24px;
   font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.ppt-cs-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: var(--ppt-col);
+  margin: 0;
+}
+
+.ppt-cs-quote blockquote {
+  margin: 0;
+}
+
+.ppt-cs-quote blockquote p {
+  margin: 0;
+  color: var(--ppt-ink);
+  font-family: var(--ppt-serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 31.2px;
+}
+
+.ppt-cs-quote figcaption {
+  color: var(--ppt-muted);
+  font-family: var(--ppt-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.36px;
+}
+
+.ppt-cs-quote a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ppt-cs-quote a:hover {
+  color: var(--ppt-ink);
+}
+
+.ppt-cs-versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2.75rem;
+  row-gap: 0;
+}
+
+.ppt-cs-versus-col {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+
+.ppt-cs-versus-col + .ppt-cs-versus-col {
+  margin-top: 2.75rem;
+}
+
+.ppt-cs-versus-col > .ppt-cs-kicker {
+  margin-bottom: 16px;
+}
+
+.ppt-cs-versus-col > .ppt-cs-feature {
+  gap: 8px;
+}
+
+.ppt-cs-versus-col > .ppt-cs-feature + .ppt-cs-feature {
+  margin-top: 32px;
 }
 
 .ppt-cs-embed {
   height: 720px;
   overflow: hidden;
-  border: 2px solid #fff;
   border-radius: 12px;
   background: #fff;
   box-shadow: 8px 8px 50px rgba(187, 187, 187, 0.25);
 }
 
 .ppt-cs .cs-clip,
-.ppt-cs .cs-expand,
 .ppt-cs .cs-wireframes,
 .ppt-cs .cs-figma-embed,
-.ppt-cs .cs-zoom,
+.ppt-cs .ix .ix-frame,
+.ppt-cs-frame,
 .ppt-cs-next-media {
   overflow: hidden;
-  border: 2px solid #fff;
+  border: 0;
   border-radius: 12px;
   background: #fff;
   box-shadow: 8px 8px 50px rgba(187, 187, 187, 0.25);
 }
 
-.ppt-cs .cs-expand .cs-clip {
-  border: 0;
-  border-radius: 10px;
-  box-shadow: none;
+.ppt-cs-frame {
+  width: 100%;
+  margin: 0;
+}
+
+.ppt-cs-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .ppt-cs .cs-wireframes {
   margin-top: 0;
-  background: #f7f7f7;
+  cursor: default;
+}
+
+.ppt-cs .ix:has(.is-ia) .ix-canvas {
+  background: #fff;
 }
 
 .ppt-cs-next {
@@ -2422,31 +2499,46 @@ body {
     row-gap: 2.75rem;
   }
 
-  .ppt-cs-grid-research {
-    margin-top: 1.5rem;
+  .ppt-cs-versus {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ppt-cs-versus-col + .ppt-cs-versus-col {
+    margin-top: 0;
   }
 }
 
 @media (min-width: 1024px) {
-  .ppt-cs {
-    grid-template-columns: minmax(168px, 1fr) minmax(0, 52.75rem) minmax(168px, 1fr);
-    gap: 3rem;
-    max-width: none;
-    padding-top: 3.5rem;
-  }
-
-  .ppt-cs-toc {
-    display: block;
-    position: sticky;
-    top: 24px;
-    justify-self: start;
-    width: max-content;
-    max-width: 100%;
-    padding-right: 1.5rem;
-  }
-
   .ppt-cs-sections,
   .ppt-cs-section {
     gap: 7.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ppt-cs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--ppt-col)) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ppt-cs-toc {
+    position: sticky;
+    top: 24px;
+    justify-self: start;
+    gap: 64px;
+    width: max-content;
+    max-width: 100%;
+    padding-top: 2rem;
+  }
+
+  .ppt-cs-toc ul {
+    display: flex;
+  }
+
+  .ppt-cs-main {
+    grid-column: 2;
+    justify-self: stretch;
+    width: 100%;
+    max-width: var(--ppt-col);
   }
 }
